@@ -1,0 +1,3164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problem Solver Coffee | PS Coffee</title
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/connection.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #8B4513; /* Brown */
+            --secondary-color: #D2691E;
+            --light-brown: #F5E6D3;
+            --light-color: #FFFFFF;
+            --dark-color: #333333;
+            --gray-color: #666666;
+            --light-gray: #F5F5F5;
+            --success-color: #28a745;
+            --error-color: #dc3545;
+            --warning-color: #ffc107;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-color);
+            background-color: var(--light-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        h3 {
+            font-size: 1.4rem;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: var(--gray-color);
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: var(--light-color);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link:hover {
+            background-color: var(--light-brown);
+            color: var(--primary-color);
+        }
+
+        .nav-link.active {
+            background-color: var(--light-brown);
+            color: var(--primary-color);
+        }
+
+        .cart-count {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            font-size: 0.8rem;
+            padding: 2px 8px;
+            border-radius: 50%;
+            margin-left: 5px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+        }
+
+        /* Auth Pages */
+        .auth-container {
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-form {
+            margin-bottom: 20px;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-secondary {
+            background-color: var(--light-gray);
+            color: var(--dark-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* Menu Page */
+        .menu-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .category-sidebar {
+            flex: 0 0 250px;
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .category-list {
+            list-style: none;
+        }
+
+        .category-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .category-item:hover {
+            background-color: var(--light-brown);
+        }
+
+        .category-item.active {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+
+        .menu-items {
+            flex: 1;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-card {
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-img {
+            height: 180px;
+            width: 100%;
+            background-color: var(--light-brown);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary-color);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .menu-card:hover .menu-img img {
+            transform: scale(1.05);
+        }
+
+        .menu-content {
+            padding: 20px;
+        }
+
+        .menu-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .menu-description {
+            color: var(--gray-color);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .menu-price {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .menu-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--light-gray);
+            border-radius: var(--border-radius);
+            padding: 5px;
+        }
+
+        .quantity-btn {
+            background: none;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .quantity-btn:hover {
+            background-color: rgba(139, 69, 19, 0.1);
+        }
+
+        .quantity-value {
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        /* Cart Page */
+        .cart-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .cart-items {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .cart-summary {
+            flex: 0 0 350px;
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            background-color: var(--light-brown);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-right: 20px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .cart-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: var(--error-color);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .remove-item:hover {
+            transform: scale(1.1);
+        }
+
+        .summary-details {
+            margin-bottom: 25px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-row.total {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            border-bottom: none;
+        }
+
+        .summary-divider {
+            height: 1px;
+            background-color: #ddd;
+            margin: 15px 0;
+        }
+
+        /* Checkout Page */
+        .checkout-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .checkout-section {
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .option-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .option-item {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .option-item input {
+            display: none;
+        }
+
+        .option-label {
+            display: block;
+            padding: 15px;
+            background-color: var(--light-gray);
+            border-radius: var(--border-radius);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .option-item input:checked + .option-label {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            border-radius: var(--border-radius);
+            background-color: var(--light-gray);
+            transition: var(--transition);
+        }
+
+        .payment-method:hover {
+            background-color: #e9e9e9;
+        }
+
+        .payment-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        input[name="paymentMethod"]:checked + .payment-label {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+
+        .payment-icon {
+            font-size: 1.5rem;
+            width: 40px;
+            text-align: center;
+        }
+
+        .payment-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .payment-name {
+            font-weight: 500;
+        }
+
+        .payment-fee {
+            font-size: 0.85rem;
+            color: var(--gray-color);
+        }
+
+        .checkout-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        /* Receipt Page */
+        .receipt-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .receipt {
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .receipt-divider {
+            height: 1px;
+            background-color: #ddd;
+            margin: 20px 0;
+        }
+
+        .receipt-subtitle {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-top: 10px;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .receipt-row.multi-line {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+        }
+
+        .receipt-label {
+            font-weight: 500;
+            color: var(--gray-color);
+        }
+
+        .receipt-value {
+            text-align: right;
+            font-weight: 500;
+        }
+
+        .receipt-section {
+            margin-bottom: 20px;
+        }
+
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .receipt-footer {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .status-text {
+            color: var(--success-color);
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .receipt-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* Profile Page */
+        .profile-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .profile-info {
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            font-size: 5rem;
+            color: var(--primary-color);
+        }
+
+        .profile-details h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .profile-details p {
+            margin-bottom: 8px;
+            color: var(--gray-color);
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .edit-profile-form {
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--success-color);
+            color: var(--light-color);
+            padding: 15px 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 2000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            display: none;
+        }
+
+        .loading-spinner {
+            text-align: center;
+        }
+
+        .loading-spinner i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            animation: spin 2s linear infinite;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .menu-container {
+                flex-direction: column;
+            }
+            
+            .category-sidebar {
+                flex: none;
+                width: 100%;
+            }
+            
+            .cart-container {
+                flex-direction: column;
+            }
+            
+            .cart-summary {
+                flex: none;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--light-color);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .checkout-actions {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .receipt-actions {
+                flex-direction: column;
+            }
+            
+            .profile-actions {
+                flex-direction: column;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .cart-item-img {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .cart-item-actions {
+                justify-content: center;
+                margin-top: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .auth-container {
+                padding: 20px;
+            }
+            
+            .option-group {
+                flex-direction: column;
+            }
+            
+            .option-item {
+                min-width: 100%;
+            }
+        }
+    </style>
+    <style>
+    /* Tambahkan ini di akhir style yang sudah ada */
+    
+    /* Offline Styles */
+    #offlineOverlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+        color: white;
+        z-index: 9999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .offline-content {
+        max-width: 600px;
+        padding: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+    }
+    
+    /* Tambahkan semua CSS dari connection.css di sini */
+</style>
+</head>
+<body>
+    <!-- Offline Overlay -->
+    <div id="offlineOverlay" class="offline-overlay" style="display: none;">
+        <div class="offline-content">
+            <div class="offline-icon">
+                <i class="fas fa-wifi-slash"></i>
+            </div>
+            
+            <h1 class="offline-title">PS Coffee Tidak Tersedia</h1>
+            
+            <p class="offline-message">
+                Aplikasi PS Coffee membutuhkan koneksi internet aktif untuk dapat digunakan.<br>
+                Silakan periksa koneksi internet Anda dan coba lagi.
+            </p>
+            
+            <div class="offline-actions">
+                <button id="retryConnection" class="offline-btn offline-btn-primary">
+                    <i class="fas fa-redo"></i>
+                    Coba Koneksi Ulang
+                </button>
+                
+                <button onclick="window.location.reload()" class="offline-btn offline-btn-secondary">
+                    <i class="fas fa-sync-alt"></i>
+                    Muat Ulang Halaman
+                </button>
+            </div>
+            
+            <div class="offline-tips">
+                <h4>
+                    <i class="fas fa-lightbulb"></i>
+                    Tips Pemecahan Masalah
+                </h4>
+                <ul>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        Periksa kabel jaringan atau koneksi WiFi
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        Restart router atau modem Anda
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        Nonaktifkan VPN atau proxy
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        Coba akses website lain untuk memastikan
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Connection Status Indicator -->
+    <div id="connectionStatus" class="connection-status" style="display: none;">
+        <i class="fas fa-circle"></i>
+        <span>Memeriksa koneksi...</span>
+    </div>
+
+    <!-- Your existing PS Coffee content here -->
+    <nav class="navbar">...</nav>
+    <main class="container">...</main>
+
+    <!-- JavaScript files -->
+    <script src="js/connection.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1><i class="fas fa-mug-hot"></i> PS Coffee</h1>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="#" data-page="login" class="nav-link"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="#" data-page="register" class="nav-link"><i class="fas fa-user-plus"></i> Register</a>
+                <a href="#" data-page="menu" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="#" data-page="cart" class="nav-link"><i class="fas fa-shopping-cart"></i> Keranjang <span id="cartCount" class="cart-count">0</span></a>
+                <a href="#" data-page="profile" class="nav-link"><i class="fas fa-user"></i> Profile</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container" id="mainContent">
+        <!-- Login Page -->
+        <section id="loginPage" class="page active">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h2><i class="fas fa-sign-in-alt"></i> Masuk ke Akun Anda</h2>
+                    <p>Silakan login untuk memesan di PS Coffee</p>
+                </div>
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="loginEmail" placeholder="nama@email.com" required>
+                        <div class="error-message" id="loginEmailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="loginPassword" placeholder="Minimal 6 karakter" required>
+                        <div class="error-message" id="loginPasswordError"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    <p>Belum punya akun? <a href="#" data-page="register">Daftar di sini</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Register Page -->
+        <section id="registerPage" class="page">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h2><i class="fas fa-user-plus"></i> Daftar Akun Baru</h2>
+                    <p>Bergabung dengan PS Coffee untuk mulai memesan</p>
+                </div>
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="registerName"><i class="fas fa-user"></i> Nama Lengkap</label>
+                        <input type="text" id="registerName" placeholder="Masukkan nama lengkap" required>
+                        <div class="error-message" id="registerNameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="registerEmail" placeholder="nama@email.com" required>
+                        <div class="error-message" id="registerEmailError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPhone"><i class="fas fa-phone"></i> No Telepon</label>
+                        <input type="tel" id="registerPhone" placeholder="0812xxxxxxx" required>
+                        <div class="error-message" id="registerPhoneError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="registerPassword" placeholder="Minimal 6 karakter" required>
+                        <div class="error-message" id="registerPasswordError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirmPassword"><i class="fas fa-lock"></i> Konfirmasi Password</label>
+                        <input type="password" id="registerConfirmPassword" placeholder="Ulangi password" required>
+                        <div class="error-message" id="registerConfirmPasswordError"></div>
+
+
+                    <div class="form-group">
+                        <label for="registerAddress"><i class="fas fa-home"></i> Alamat Lengkap</label>
+                        <textarea id="registerAddress" placeholder="Masukkan alamat lengkap (jalan, kota, kode pos)" rows="3" required></textarea>
+                    <div class="error-message" id="registerAddressError"></div>
+                    
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-user-plus"></i> Daftar
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    <p>Sudah punya akun? <a href="#" data-page="login">Login di sini</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Page -->
+        <section id="menuPage" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-coffee"></i> Menu PS Coffee</h2>
+                <p>Pilih minuman dan snack favorit Anda</p>
+            </div>
+            <div class="menu-container">
+                <!-- Sidebar Kategori -->
+                <aside class="category-sidebar">
+                    <h3><i class="fas fa-filter"></i> Kategori</h3>
+                    <ul class="category-list">
+                        <li class="category-item active" data-category="coffee">
+                            <i class="fas fa-coffee"></i> Coffee
+                        </li>
+                        <li class="category-item" data-category="non-coffee">
+                            <i class="fas fa-glass-whiskey"></i> Non Coffee
+                        </li>
+                        <li class="category-item" data-category="snacks">
+                            <i class="fas fa-cookie-bite"></i> Snacks
+                        </li>
+                    </ul>
+                </aside>
+
+                <!-- Menu Items -->
+                <div class="menu-items">
+                    <div class="menu-grid" id="menuGrid">
+                        <!-- Menu items will be loaded dynamically by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Page -->
+        <section id="cartPage" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-shopping-cart"></i> Keranjang Pesanan</h2>
+                <p>Tinjau dan atur pesanan Anda</p>
+            </div>
+            <div class="cart-container">
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be loaded dynamically by JavaScript -->
+                </div>
+                <div class="cart-summary">
+                    <h3><i class="fas fa-receipt"></i> Ringkasan Pesanan</h3>
+                    <div class="summary-details">
+                        <div class="summary-row">
+                            <span>Total Item</span>
+                            <span id="totalItems">0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Total Harga</span>
+                            <span id="totalPrice">Rp 0</span>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row total">
+                            <span>Total Pembayaran</span>
+                            <span id="totalPayment">Rp 0</span>
+                        </div>
+                    </div>
+                    <button id="checkoutBtn" class="btn btn-primary btn-block">
+                        <i class="fas fa-credit-card"></i> Lanjut ke Pembayaran
+                    </button>
+                    <button id="continueShopping" class="btn btn-secondary btn-block">
+                        <i class="fas fa-arrow-left"></i> Lanjut Berbelanja
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Payment Page -->
+        <section id="paymentPage" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-credit-card"></i> Metode Pembayaran</h2>
+                <p>Pilih metode pembayaran yang Anda inginkan</p>
+            </div>
+            <div class="checkout-container">
+                <form id="paymentForm">
+                    <div class="checkout-section">
+                        <h3><i class="fas fa-wallet"></i> Pilih Metode Pembayaran</h3>
+                        <div class="option-group">
+                            <div class="payment-method">
+                                <input type="radio" name="paymentMethod" value="dana" id="dana">
+                                <label for="dana" class="payment-label">
+                                    <div class="payment-icon" style="color: #00D1D1;">
+                                        <i class="fas fa-mobile-alt"></i>
+                                    </div>
+                                    <div class="payment-details">
+                                        <span class="payment-name">DANA</span>
+                                        <span class="payment-fee">Biaya admin: Rp 0</span>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="payment-method">
+                                <input type="radio" name="paymentMethod" value="gopay" id="gopay">
+                                <label for="gopay" class="payment-label">
+                                    <div class="payment-icon" style="color: #00AA13;">
+                                        <i class="fas fa-wallet"></i>
+                                    </div>
+                                    <div class="payment-details">
+                                        <span class="payment-name">GoPay</span>
+                                        <span class="payment-fee">Biaya admin: Rp 0</span>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="payment-method">
+                                <input type="radio" name="paymentMethod" value="shopeepay" id="shopeepay">
+                                <label for="shopeepay" class="payment-label">
+                                    <div class="payment-icon" style="color: #FF2D55;">
+                                        <i class="fas fa-shopping-bag"></i>
+                                    </div>
+                                    <div class="payment-details">
+                                        <span class="payment-name">ShopeePay</span>
+                                        <span class="payment-fee">Biaya admin: Rp 0</span>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="payment-method">
+                                <input type="radio" name="paymentMethod" value="seabank" id="seabank">
+                                <label for="seabank" class="payment-label">
+                                    <div class="payment-icon" style="color: #0066CC;">
+                                        <i class="fas fa-university"></i>
+                                    </div>
+                                    <div class="payment-details">
+                                        <span class="payment-name">SeaBank</span>
+                                        <span class="payment-fee">Biaya admin: Rp 0</span>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="payment-method">
+                                <input type="radio" name="paymentMethod" value="cash" id="cash">
+                                <label for="cash" class="payment-label">
+                                    <div class="payment-icon" style="color: #27AE60;">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                    </div>
+                                    <div class="payment-details">
+                                        <span class="payment-name">Cash (TUNAI)</span>
+                                        <span class="payment-fee">Bayar di kasir</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="error-message" id="paymentMethodError"></div>
+                    </div>
+
+                    <div class="checkout-section">
+                        <h3><i class="fas fa-receipt"></i> Ringkasan Pembayaran</h3>
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>Total Harga</span>
+                                <span id="paymentTotalPrice">Rp 0</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Biaya Admin</span>
+                                <span id="paymentFee">Rp 0</span>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-row total">
+                                <span>Total Bayar</span>
+                                <span id="paymentTotal">Rp 0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="checkout-actions">
+                        <button type="button" id="backToCartFromPayment" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Kembali ke Keranjang
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-check-circle"></i> Lanjut ke Checkout
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Checkout Page -->
+        <section id="checkoutPage" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-credit-card"></i> Checkout</h2>
+                <p>Lengkapi informasi pemesanan Anda</p>
+            </div>
+            <div class="checkout-container">
+                <form id="checkoutForm" novalidate>
+                    <div class="checkout-section">
+                        <h3><i class="fas fa-tag"></i> Pilihan Suhu (Khusus Minuman)</h3>
+                        <div class="option-group">
+                            <label class="option-item">
+                                <input type="radio" name="temperature" value="hot" id="hotTemp">
+                                <span class="option-label">
+                                    <i class="fas fa-fire"></i> HOT
+                                </span>
+                            </label>
+                            <label class="option-item">
+                                <input type="radio" name="temperature" value="iced" id="icedTemp">
+                                <span class="option-label">
+                                    <i class="fas fa-snowflake"></i> ICED
+                                </span>
+                            </label>
+                        </div>
+                        <div class="error-message" id="temperatureError"></div>
+                    </div>
+
+                    <div class="checkout-section">
+                        <h3><i class="fas fa-shipping-fast"></i> Tipe Pesanan</h3>
+                        <div class="option-group">
+                            <label class="option-item">
+                                <input type="radio" name="orderType" value="dine-in" id="dineIn">
+                                <span class="option-label">
+                                    <i class="fas fa-utensils"></i> DINE IN
+                                </span>
+                            </label>
+                            <label class="option-item">
+                                <input type="radio" name="orderType" value="take-away" id="takeAway">
+                                <span class="option-label">
+                                    <i class="fas fa-box"></i> TAKE AWAY
+                                </span>
+                            </label>
+                            <label class="option-item">
+                                <input type="radio" name="orderType" value="delivery" id="delivery">
+                                <span class="option-label">
+                                    <i class="fas fa-truck"></i> DELIVERY
+                                </span>
+                            </label>
+                        </div>
+                        <div class="error-message" id="orderTypeError"></div>
+                    </div>
+
+                    <!-- Dynamic input based on order type -->
+                    <div class="checkout-section" id="dineInInputs" style="display: none;">
+                        <h3><i class="fas fa-chair"></i> Informasi Meja</h3>
+                        <div class="form-group">
+                            <label for="tableNumber"><i class="fas fa-hashtag"></i> Nomor Meja</label>
+                            <input type="number" id="tableNumber" placeholder="Contoh: 5" min="1" max="50">
+                            <div class="error-message" id="tableNumberError"></div>
+                        </div>
+                    </div>
+
+                    <div class="checkout-section" id="takeAwayInputs" style="display: none;">
+                        <h3><i class="fas fa-user"></i> Informasi Pemesan</h3>
+                        <div class="form-group">
+                            <label for="customerName"><i class="fas fa-user-tag"></i> Nama Pemesan</label>
+                            <input type="text" id="customerName" placeholder="Masukkan nama Anda">
+                            <div class="error-message" id="customerNameError"></div>
+                        </div>
+                    </div>
+
+            <div class="checkout-section" id="deliveryInputs" style="display: none;">
+                <h3><i class="fas fa-map-marker-alt"></i> Informasi Pengiriman</h3>
+    
+                    <!-- TAMBAHAN: Field Nama Pemesan -->
+                    <div class="form-group">
+                        <label for="deliveryCustomerName"><i class="fas fa-user-tag"></i> Nama Pemesan</label>
+                        <input type="text" id="deliveryCustomerName" placeholder="Masukkan nama pemesan">
+                        <div class="error-message" id="deliveryCustomerNameError"></div>
+                    </div>
+    
+                    <div class="form-group">
+                        <label for="deliveryAddress"><i class="fas fa-home"></i> Alamat Lengkap</label>
+                        <textarea id="deliveryAddress" placeholder="Masukkan alamat lengkap pengiriman" rows="3" ></textarea>
+                        <div class="error-message" id="deliveryAddressError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="deliveryPhone"><i class="fas fa-phone"></i> Nomor Telepon</label>
+                        <input type="tel" id="deliveryPhone" placeholder="Nomor telepon untuk konfirmasi">
+                        <div class="error-message" id="deliveryPhoneError"></div>
+                    </div>
+                        
+                        <!-- TAMBAHAN: Tombol Gunakan Alamat Akun -->
+                        <button type="button" id="useAccountAddress" class="btn btn-secondary">
+                            <i class="fas fa-user"></i> Gunakan Alamat Akun
+                        </button>
+                    </div>
+
+                    <div class="checkout-actions">
+                        <button type="button" id="backToPayment" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Kembali ke Pembayaran
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-check-circle"></i> Buat Pesanan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Receipt Page -->
+        <section id="receiptPage" class="page">
+            <div class="receipt-container">
+                <div class="receipt">
+                    <div class="receipt-header">
+                        <h2><i class="fas fa-mug-hot"></i> PS Coffee</h2>
+                        <p>Problem Solver Coffee</p>
+                        <div class="receipt-divider"></div>
+                        <p class="receipt-subtitle">STRUK PESANAN</p>
+                    </div>
+
+                    <div class="receipt-body">
+                        <div class="receipt-row">
+                            <span>No Pesanan</span>
+                            <span id="receiptOrderNumber">PSC-000001</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span>Tipe Pesanan</span>
+                            <span id="receiptOrderType">DINE IN</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span>Metode Pembayaran</span>
+                            <span id="receiptPaymentMethod">CASH</span>
+                        </div>
+                        
+                        <!-- Delivery Information (akan ditampilkan jika orderType = delivery) -->
+                        <div id="deliveryInfoSection" style="display: none;">
+                            <div class="receipt-divider"></div>
+                            <!-- TAMBAHAN: Nama Pemesan -->
+                            <div class="receipt-row">
+                                <span>Nama Pemesan</span>
+                                <span id="deliveryCustomerNameValue">-</span>
+                            </div>
+                            <div class="receipt-row multi-line">
+                                <span class="receipt-label">Alamat Pengiriman:</span>
+                                <span class="receipt-value" id="deliveryAddressValue">-</span>
+                            </div>
+                            <div class="receipt-row">
+                                <span>Nomor Telepon</span>
+                                <span id="deliveryPhoneValue">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Dine In Information (akan ditampilkan jika orderType = dine-in) -->
+                        <div id="dineInInfoSection" style="display: none;">
+                            <div class="receipt-divider"></div>
+                            <div class="receipt-row">
+                                <span>Nomor Meja:</span>
+                                <span id="tableNumberValue">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Take Away Information (akan ditampilkan jika orderType = take-away) -->
+                        <div id="takeAwayInfoSection" style="display: none;">
+                            <div class="receipt-divider"></div>
+                            <div class="receipt-row">
+                                <span>Nama Pemesan:</span>
+                                <span id="customerNameValue">-</span>
+                            </div>
+                        </div>
+
+                        <div class="receipt-divider"></div>
+
+                        <div class="receipt-section">
+                            <h3>Detail Pesanan:</h3>
+                            <div id="receiptItems">
+                                <!-- Items will be populated by JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="receipt-divider"></div>
+
+                        <div class="receipt-row">
+                            <span>Total Pesanan</span>
+                            <span id="receiptTotalItems">3 Item</span>
+                        </div>
+                        <div class="receipt-row">
+                            <span>Biaya Admin</span>
+                            <span id="receiptFee">Rp 0</span>
+                        </div>
+                        <div class="receipt-row total">
+                            <span>Total Harga</span>
+                            <span id="receiptTotalPrice">Rp 55.000</span>
+                        </div>
+
+                        <div class="receipt-divider"></div>
+
+                        <div class="receipt-footer">
+                            <p>TERIMAKASIH SUDAH ORDER DI PS COFFEE</p>
+                            <p class="status-text">Status: <span id="receiptStatus">Pesanan telah dibuat</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="receipt-actions">
+                    <button id="newOrderBtn" class="btn btn-primary">
+                        <i class="fas fa-plus-circle"></i> Pesan Baru
+                    </button>
+                    <button id="viewMenuBtn" class="btn btn-secondary">
+                        <i class="fas fa-coffee"></i> Lihat Menu
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Page -->
+        <section id="profilePage" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-user"></i> Profile</h2>
+                <p>Kelola informasi akun Anda</p>
+            </div>
+            <div class="profile-container">
+                <div class="profile-info">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="profile-details">
+                            <h3 id="profileName">Nama Pengguna</h3>
+                            <p id="profileEmail">email@example.com</p>
+                            <p id="profilePhone">0812xxxxxxx</p>
+                            <!-- TAMBAHAN: Tampilkan Alamat -->
+                            <p><strong>Alamat:</strong> <span id="profileAddress">-</span></p>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button id="editProfileBtn" class="btn btn-secondary">
+                            <i class="fas fa-edit"></i> Edit Profil
+                        </button>
+                        <button id="logoutBtn" class="btn btn-primary">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Edit Profile Form (Hidden by default) -->
+                <div class="edit-profile-form" id="editProfileForm" style="display: none;">
+                    <h3><i class="fas fa-edit"></i> Edit Profil</h3>
+                    <form id="profileEditForm">
+                        <div class="form-group">
+                            <label for="editName"><i class="fas fa-user"></i> Nama Lengkap</label>
+                            <input type="text" id="editName" placeholder="Masukkan nama lengkap">
+                            <div class="error-message" id="editNameError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editPhone"><i class="fas fa-phone"></i> No Telepon</label>
+                            <input type="tel" id="editPhone" placeholder="0812xxxxxxx">
+                            <div class="error-message" id="editPhoneError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editAddress"><i class="fas fa-home"></i> Alamat</label>
+                            <textarea id="editAddress" placeholder="Masukkan alamat baru" rows="3"></textarea>
+                            <div class="error-message" id="editAddressError"></div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" id="cancelEditBtn" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Batal
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Simpan Perubahan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle toast-icon"></i>
+            <span class="toast-message">Pesan berhasil ditambahkan ke keranjang</span>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-coffee"></i>
+            <p>Memuat...</p>
+        </div>
+    </div>
+
+    <script>
+    // Tambahkan ini sebelum script utama aplikasi
+    
+    class ConnectionManager {
+        constructor() {
+            this.isOnline = navigator.onLine;
+            this.init();
+        }
+        
+        init() {
+            window.addEventListener('online', () => this.handleOnline());
+            window.addEventListener('offline', () => this.handleOffline());
+            
+            if (!this.isOnline) {
+                this.handleOffline();
+            }
+        }
+        
+        handleOnline() {
+            console.log('Online!');
+            document.getElementById('offlineOverlay').style.display = 'none';
+            // Enable your app functions
+        }
+        
+        handleOffline() {
+            console.log('Offline!');
+            document.getElementById('offlineOverlay').style.display = 'flex';
+            // Disable your app functions
+        }
+    }
+    
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+        window.connectionManager = new ConnectionManager();
+    });
+    
+</script>
+    <script>
+        // Application State
+        const state = {
+            currentUser: null,
+            currentPage: 'login',
+            cart: [],
+            menu: {
+                coffee: [
+                    { id: 1, name: 'Signature PS Coffee', price: 18000, category: 'coffee', icon: 'fa-mug-hot', image: 'coffee1.jpg' },
+                    { id: 2, name: 'Palm Sugar Coffee', price: 20000, category: 'coffee', icon: 'fa-mug-hot', image: 'coffee2.jpg' },
+                    { id: 3, name: 'Caramel Latte', price: 22000, category: 'coffee', icon: 'fa-mug-hot', image: 'coffee3.jpg' },
+                    { id: 4, name: 'Vanilla Latte', price: 22000, category: 'coffee', icon: 'fa-mug-hot', image: 'coffee4.jpg' },
+                    { id: 5, name: 'Mocha Latte', price: 23000, category: 'coffee', icon: 'fa-mug-hot', image: 'coffee5.jpg' },
+                    { id: 6, name: 'Americano Bold', price: 17000, category: 'coffee', icon: 'fa-mug-hot', image: 'coffee6.jpg' }
+                ],
+                'non-coffee': [
+                    { id: 7, name: 'Chocolate Classic', price: 20000, category: 'non-coffee', icon: 'fa-glass-whiskey', image: 'noncoffee1.jpg' },
+                    { id: 8, name: 'Matcha Latte', price: 22000, category: 'non-coffee', icon: 'fa-glass-whiskey', image: 'noncoffee2.jpg' },
+                    { id: 9, name: 'Taro Milk', price: 21000, category: 'non-coffee', icon: 'fa-glass-whiskey', image: 'noncoffee3.jpg' },
+                    { id: 10, name: 'Strawberry Milk', price: 21000, category: 'non-coffee', icon: 'fa-glass-whiskey', image: 'noncoffee4.jpg' },
+                    { id: 11, name: 'Vanilla Milk', price: 20000, category: 'non-coffee', icon: 'fa-glass-whiskey', image: 'noncoffee5.jpg' },
+                    { id: 12, name: 'Hazelnut Milk', price: 21000, category: 'non-coffee', icon: 'fa-glass-whiskey', image: 'noncoffee6.jpg' }
+                ],
+                snacks: [
+                    { id: 13, name: 'Butter Croissant', price: 15000, category: 'snacks', icon: 'fa-cookie-bite', image: 'snack1.jpg' },
+                    { id: 14, name: 'Chocolate Muffin', price: 16000, category: 'snacks', icon: 'fa-cookie-bite', image: 'snack2.jpg' },
+                    { id: 15, name: 'Cheese Cake Slice', price: 18000, category: 'snacks', icon: 'fa-cookie-bite', image: 'snack3.jpg' },
+                    { id: 16, name: 'Banana Bread', price: 15000, category: 'snacks', icon: 'fa-cookie-bite', image: 'snack4.jpg' },
+                    { id: 17, name: 'French Fries', price: 14000, category: 'snacks', icon: 'fa-cookie-bite', image: 'snack5.jpg' },
+                    { id: 18, name: 'Onion Rings', price: 14000, category: 'snacks', icon: 'fa-cookie-bite', image: 'snack6.jpg' }
+                ]
+            },
+            currentCategory: 'coffee',
+            currentPayment: {
+                method: null,
+                fee: 0
+            },
+            checkoutData: {
+                orderType: null,
+                deliveryAddress: null,
+                deliveryPhone: null,
+                tableNumber: null,
+                customerName: null
+            }
+        };
+
+        // Gambar placeholder dari berbagai sumber
+        const imageUrls = {
+            'coffee1.jpg': 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+            'coffee2.jpg': 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+            'coffee3.jpg': 'https://images.unsplash.com/photo-1561047029-3000c68339ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+            'coffee4.jpg': 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+            'coffee5.jpg': 'https://www.spoonfulofflavor.com/wp-content/uploads/2021/11/mocha-latte-recipe.jpg',
+            'coffee6.jpg': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4b3vT8AEnEKc3BR_umnyLZwzQXj9xZlrvIg&s',
+            
+            'noncoffee1.jpg': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSm_cozM7Z4h_4rwAEIjGEfGKezFGj7xPknlg&s',
+            'noncoffee2.jpg': 'https://img.freepik.com/foto-gratis/matcha-latte-menyegarkan-dengan-es-batu_23-2152017352.jpg?semt=ais_hybrid&w=740&q=80',
+            'noncoffee3.jpg': 'https://media.istockphoto.com/id/1482801560/id/foto/teh-susu-taro-lezat-dengan-warna-ungu.jpg?s=170667a&w=0&k=20&c=dhr7fqrzDJ-KYsOrSjexpcwEbUmKlTMpPLrU5sVdsA8=',
+            'noncoffee4.jpg': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOP44BzrOG25dgygATQ8gsMk_2ukhKK2riHg&s',
+            'noncoffee5.jpg': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYsJLODkZypNXg2Jo7D8UAMWq6d670yVexMw&s',
+            'noncoffee6.jpg': 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+            
+            'snack1.jpg': 'https://image.astronauts.cloud/product-images/2024/7/croissant_99aa8b1b-25b5-462a-bf01-d392e7c285e6_900x900.jpg',
+            'snack2.jpg': 'https://preppykitchen.com/wp-content/uploads/2021/02/Chocolate-Muffin-Recipe.jpg',
+            'snack3.jpg': 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+            'snack4.jpg': 'https://www.allrecipes.com/thmb/fAkQn-FhjF89oTJ5JXpgwvwNf34=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/20144-banana-banana-bread-VAT-009-4x3-B-78f1cfc64bfa451e8a0fead814719b9f.jpg',
+            'snack5.jpg': 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+            'snack6.jpg': 'https://www.recipeworkbook.com/wp-content/uploads/2021/09/onion-rings3.jpg'
+        };
+
+        // DOM Elements
+        const elements = {
+            // Navigation
+            navLinks: document.querySelectorAll('.nav-link'),
+            menuToggle: document.getElementById('menuToggle'),
+            navLinksContainer: document.getElementById('navLinks'),
+            cartCount: document.getElementById('cartCount'),
+            
+            // Pages
+            pages: document.querySelectorAll('.page'),
+            
+            // Login Page
+            loginForm: document.getElementById('loginForm'),
+            loginEmail: document.getElementById('loginEmail'),
+            loginPassword: document.getElementById('loginPassword'),
+            
+            // Register Page
+            registerForm: document.getElementById('registerForm'),
+            registerName: document.getElementById('registerName'),
+            registerEmail: document.getElementById('registerEmail'),
+            registerPhone: document.getElementById('registerPhone'),
+            registerPassword: document.getElementById('registerPassword'),
+            registerConfirmPassword: document.getElementById('registerConfirmPassword'),
+            
+            
+            // Menu Page
+            categoryItems: document.querySelectorAll('.category-item'),
+            menuGrid: document.getElementById('menuGrid'),
+            
+            // Cart Page
+            cartItems: document.getElementById('cartItems'),
+            totalItems: document.getElementById('totalItems'),
+            totalPrice: document.getElementById('totalPrice'),
+            totalPayment: document.getElementById('totalPayment'),
+            checkoutBtn: document.getElementById('checkoutBtn'),
+            continueShopping: document.getElementById('continueShopping'),
+            
+            // Payment Page
+            paymentForm: document.getElementById('paymentForm'),
+            paymentTotalPrice: document.getElementById('paymentTotalPrice'),
+            paymentFee: document.getElementById('paymentFee'),
+            paymentTotal: document.getElementById('paymentTotal'),
+            backToCartFromPayment: document.getElementById('backToCartFromPayment'),
+            
+            // Checkout Page
+            checkoutForm: document.getElementById('checkoutForm'),
+            dineInInputs: document.getElementById('dineInInputs'),
+            takeAwayInputs: document.getElementById('takeAwayInputs'),
+            deliveryInputs: document.getElementById('deliveryInputs'),
+            backToPayment: document.getElementById('backToPayment'),
+            
+            // Receipt Page
+            receiptOrderNumber: document.getElementById('receiptOrderNumber'),
+            receiptOrderType: document.getElementById('receiptOrderType'),
+            receiptPaymentMethod: document.getElementById('receiptPaymentMethod'),
+            deliveryInfoSection: document.getElementById('deliveryInfoSection'),
+            deliveryAddressValue: document.getElementById('deliveryAddressValue'),
+            deliveryPhoneValue: document.getElementById('deliveryPhoneValue'),
+            dineInInfoSection: document.getElementById('dineInInfoSection'),
+            tableNumberValue: document.getElementById('tableNumberValue'),
+            takeAwayInfoSection: document.getElementById('takeAwayInfoSection'),
+            customerNameValue: document.getElementById('customerNameValue'),
+            receiptItems: document.getElementById('receiptItems'),
+            receiptTotalItems: document.getElementById('receiptTotalItems'),
+            receiptFee: document.getElementById('receiptFee'),
+            receiptTotalPrice: document.getElementById('receiptTotalPrice'),
+            receiptStatus: document.getElementById('receiptStatus'),
+            newOrderBtn: document.getElementById('newOrderBtn'),
+            viewMenuBtn: document.getElementById('viewMenuBtn'),
+            
+            // Profile Page
+            profileName: document.getElementById('profileName'),
+            profileEmail: document.getElementById('profileEmail'),
+            profilePhone: document.getElementById('profilePhone'),
+            editProfileBtn: document.getElementById('editProfileBtn'),
+            logoutBtn: document.getElementById('logoutBtn'),
+            editProfileForm: document.getElementById('editProfileForm'),
+            profileEditForm: document.getElementById('profileEditForm'),
+            editName: document.getElementById('editName'),
+            editPhone: document.getElementById('editPhone'),
+            cancelEditBtn: document.getElementById('cancelEditBtn'),
+            
+            // Toast
+            toast: document.getElementById('toast'),
+            
+            // Loading
+            loadingOverlay: document.getElementById('loadingOverlay')
+        };
+
+        // Utility Functions
+        const utils = {
+            formatCurrency: (amount) => {
+                return `Rp ${amount.toLocaleString('id-ID')}`;
+            },
+            
+            showToast: (message, type = 'success') => {
+                const toast = elements.toast;
+                const messageEl = toast.querySelector('.toast-message');
+                const iconEl = toast.querySelector('.toast-icon');
+                
+                messageEl.textContent = message;
+                
+                // Set icon based on type
+                if (type === 'success') {
+                    iconEl.className = 'fas fa-check-circle toast-icon';
+                    toast.style.backgroundColor = 'var(--success-color)';
+                } else if (type === 'error') {
+                    iconEl.className = 'fas fa-exclamation-circle toast-icon';
+                    toast.style.backgroundColor = 'var(--error-color)';
+                } else if (type === 'warning') {
+                    iconEl.className = 'fas fa-exclamation-triangle toast-icon';
+                    toast.style.backgroundColor = 'var(--warning-color)';
+                }
+                
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            },
+            
+            showLoading: () => {
+                elements.loadingOverlay.style.display = 'flex';
+            },
+            
+            hideLoading: () => {
+                elements.loadingOverlay.style.display = 'none';
+            },
+            
+            validateEmail: (email) => {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            },
+            
+            validatePhone: (phone) => {
+                const re = /^[0-9]{10,13}$/;
+                return re.test(phone);
+            },
+
+            validateAddress: (address) => {
+            return address && address.trim().length >= 10;
+            },
+            
+            showError: (elementId, message) => {
+                const errorEl = document.getElementById(elementId);
+                errorEl.textContent = message;
+                errorEl.classList.add('show');
+            },
+            
+            hideError: (elementId) => {
+                const errorEl = document.getElementById(elementId);
+                errorEl.classList.remove('show');
+            },
+            
+            generateOrderNumber: () => {
+                // Load order number from localStorage or use default
+                let orderNum = parseInt(localStorage.getItem('pscoffee_orderNumber')) || 1;
+                const number = orderNum.toString().padStart(6, '0');
+                
+                // Increment and save for next order
+                orderNum++;
+                localStorage.setItem('pscoffee_orderNumber', orderNum.toString());
+                
+                return `PSC-${number}`;
+            },
+            
+            saveToLocalStorage: (key, data) => {
+                try {
+                    localStorage.setItem(key, JSON.stringify(data));
+                    return true;
+                } catch (error) {
+                    console.error('Error saving to localStorage:', error);
+                    return false;
+                }
+            },
+            
+            loadFromLocalStorage: (key) => {
+                try {
+                    const data = localStorage.getItem(key);
+                    return data ? JSON.parse(data) : null;
+                } catch (error) {
+                    console.error('Error loading from localStorage:', error);
+                    return null;
+                }
+            },
+            
+            updateNavigation: (isLoggedIn) => {
+                // Show/hide login/register links based on login status
+                elements.navLinks.forEach(link => {
+                    const page = link.getAttribute('data-page');
+                    if (page === 'login' || page === 'register') {
+                        link.style.display = isLoggedIn ? 'none' : 'flex';
+                    } else if (page === 'profile' || page === 'menu' || page === 'cart') {
+                        link.style.display = isLoggedIn ? 'flex' : 'none';
+                    }
+                });
+            },
+            
+            getPaymentMethodName: (method) => {
+                const names = {
+                    'dana': 'DANA',
+                    'gopay': 'GoPay',
+                    'shopeepay': 'ShopeePay',
+                    'seabank': 'SeaBank',
+                    'cash': 'Cash (TUNAI)'
+                };
+                return names[method] || method;
+            },
+            
+            getPaymentFee: (method) => {
+                // Biaya admin untuk setiap metode pembayaran
+                const fees = {
+                    'dana': 0,
+                    'gopay': 0,
+                    'shopeepay': 0,
+                    'seabank': 0,
+                    'cash': 0
+                };
+                return fees[method] || 0;
+            }
+        };
+
+        // Page Management
+        const pageManager = {
+            showPage: (pageId) => {
+                // Hide all pages
+                elements.pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show requested page
+                const page = document.getElementById(`${pageId}Page`);
+                if (page) {
+                    page.classList.add('active');
+                    state.currentPage = pageId;
+                    
+                    // Update navigation
+                    elements.navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('data-page') === pageId) {
+                            link.classList.add('active');
+                        }
+                    });
+                    
+                    // Close mobile menu if open
+                    if (elements.navLinksContainer.classList.contains('active')) {
+                        elements.navLinksContainer.classList.remove('active');
+                    }
+                    
+                    // Update page-specific content
+                    pageManager.updatePageContent(pageId);
+                }
+            },
+            
+            updatePageContent: (pageId) => {
+                switch(pageId) {
+                    case 'menu':
+                        menuManager.loadMenu();
+                        break;
+                    case 'cart':
+                        cartManager.loadCart();
+                        break;
+                    case 'payment':
+                        paymentManager.updatePaymentSummary();
+                        break;
+                    case 'profile':
+                        profileManager.loadProfile();
+                        break;
+                }
+            },
+            
+            navigateTo: (pageId) => {
+                // Check if user needs to be logged in
+                if (['cart', 'payment', 'checkout', 'receipt', 'profile'].includes(pageId) && !state.currentUser) {
+                    utils.showToast('Silakan login terlebih dahulu', 'warning');
+                    pageManager.showPage('login');
+                    return;
+                }
+                
+                pageManager.showPage(pageId);
+            }
+        };
+
+        // Auth Management
+        const authManager = {
+            init: () => {
+                authManager.setupEventListeners();
+            },
+            
+            setupEventListeners: () => {
+                // Login Form
+                if (elements.loginForm) {
+                    elements.loginForm.addEventListener('submit', authManager.handleLogin);
+                }
+                
+                // Register Form
+                if (elements.registerForm) {
+                    elements.registerForm.addEventListener('submit', authManager.handleRegister);
+                }
+                
+                // Input validation on blur
+                if (elements.loginEmail) {
+                    elements.loginEmail.addEventListener('blur', () => {
+                        const email = elements.loginEmail.value.trim();
+                        if (email && !utils.validateEmail(email)) {
+                            utils.showError('loginEmailError', 'Format email tidak valid');
+                        } else {
+                            utils.hideError('loginEmailError');
+                        }
+                    });
+                }
+                
+                if (elements.loginPassword) {
+                    elements.loginPassword.addEventListener('blur', () => {
+                        const password = elements.loginPassword.value.trim();
+                        if (password && password.length < 6) {
+                            utils.showError('loginPasswordError', 'Password minimal 6 karakter');
+                        } else {
+                            utils.hideError('loginPasswordError');
+                        }
+                    });
+                }
+            },
+            
+            handleLogin: (e) => {
+                e.preventDefault();
+                
+                // Reset errors
+                utils.hideError('loginEmailError');
+                utils.hideError('loginPasswordError');
+                
+                // Get form values
+                const email = elements.loginEmail.value.trim();
+                const password = elements.loginPassword.value.trim();
+                
+                // Validate
+                let isValid = true;
+                
+                if (!email) {
+                    utils.showError('loginEmailError', 'Email harus diisi');
+                    isValid = false;
+                } else if (!utils.validateEmail(email)) {
+                    utils.showError('loginEmailError', 'Format email tidak valid');
+                    isValid = false;
+                }
+                
+                if (!password) {
+                    utils.showError('loginPasswordError', 'Password harus diisi');
+                    isValid = false;
+                } else if (password.length < 6) {
+                    utils.showError('loginPasswordError', 'Password minimal 6 karakter');
+                    isValid = false;
+                }
+                
+                if (!isValid) return;
+                
+                // Show loading
+                utils.showLoading();
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Check user in localStorage
+                    const users = utils.loadFromLocalStorage('pscoffee_users') || [];
+                    const user = users.find(u => u.email === email && u.password === password);
+                    
+                    if (user) {
+                        // Login successful
+                        state.currentUser = {
+                            name: user.name,
+                            email: user.email,
+                            phone: user.phone,
+                            address: user.address || '-'
+                        };
+                        
+                        // Save to localStorage
+                        utils.saveToLocalStorage('pscoffee_currentUser', state.currentUser);
+                        
+                        // Update navigation
+                        utils.updateNavigation(true);
+                        
+                        // Clear form
+                        elements.loginForm.reset();
+                        
+                        utils.showToast(`Selamat datang, ${user.name}!`);
+                        pageManager.showPage('menu');
+                    } else {
+                        utils.showError('loginPasswordError', 'Email atau password salah');
+                        utils.showToast('Login gagal. Periksa email dan password Anda', 'error');
+                    }
+                    
+                    // Hide loading
+                    utils.hideLoading();
+                }, 1000);
+            },
+            
+            handleRegister: (e) => {
+                e.preventDefault();
+                
+                // Reset errors
+                utils.hideError('registerNameError');
+                utils.hideError('registerEmailError');
+                utils.hideError('registerPhoneError');
+                utils.hideError('registerPasswordError');
+                utils.hideError('registerConfirmPasswordError');
+                utils.hideError('registerAddressError');
+                
+                // Get form values
+                const name = elements.registerName.value.trim();
+                const email = elements.registerEmail.value.trim();
+                const phone = elements.registerPhone.value.trim();
+                const password = elements.registerPassword.value.trim();
+                const confirmPassword = elements.registerConfirmPassword.value.trim();
+                const address = document.getElementById('registerAddress').value.trim();
+                
+                // Validate
+                let isValid = true;
+                
+                if (!name) {
+                    utils.showError('registerNameError', 'Nama harus diisi');
+                    isValid = false;
+                } else if (name.length < 3) {
+                    utils.showError('registerNameError', 'Nama minimal 3 karakter');
+                    isValid = false;
+                }
+                
+                if (!email) {
+                    utils.showError('registerEmailError', 'Email harus diisi');
+                    isValid = false;
+                } else if (!utils.validateEmail(email)) {
+                    utils.showError('registerEmailError', 'Format email tidak valid');
+                    isValid = false;
+                }
+                
+                if (!phone) {
+                    utils.showError('registerPhoneError', 'Nomor telepon harus diisi');
+                    isValid = false;
+                } else if (!utils.validatePhone(phone)) {
+                    utils.showError('registerPhoneError', 'Nomor telepon harus 10-13 digit angka');
+                    isValid = false;
+                }
+                
+                if (!password) {
+                    utils.showError('registerPasswordError', 'Password harus diisi');
+                    isValid = false;
+                } else if (password.length < 6) {
+                    utils.showError('registerPasswordError', 'Password minimal 6 karakter');
+                    isValid = false;
+                }
+                
+                if (!confirmPassword) {
+                    utils.showError('registerConfirmPasswordError', 'Konfirmasi password harus diisi');
+                    isValid = false;
+                } else if (password !== confirmPassword) {
+                    utils.showError('registerConfirmPasswordError', 'Password tidak cocok');
+                    isValid = false;
+                }
+
+                // Validasi Alamat
+                if (!address) {
+                    utils.showError('registerAddressError', 'Alamat harus diisi');
+                    isValid = false;
+                } else if (!utils.validateAddress(address)) {
+                    utils.showError('registerAddressError', 'Alamat minimal 10 karakter');
+                    isValid = false;
+                }
+
+                // Check if email already exists
+                if (isValid) {
+                    const users = utils.loadFromLocalStorage('pscoffee_users') || [];
+                    const emailExists = users.some(user => user.email === email);
+                    
+                    if (emailExists) {
+                        utils.showError('registerEmailError', 'Email sudah terdaftar');
+                        isValid = false;
+                    }
+                }
+                
+                if (!isValid) {
+                    utils.showToast('Terdapat kesalahan dalam pengisian form', 'error');
+                    return;
+                }
+                
+                // Show loading
+                utils.showLoading();
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Save user
+                    const users = utils.loadFromLocalStorage('pscoffee_users') || [];
+                    const newUser = {
+                        name,
+                        email,
+                        phone,
+                        password,
+                        address,
+                        createdAt: new Date().toISOString()
+                    };
+                    
+                    users.push(newUser);
+                    const saved = utils.saveToLocalStorage('pscoffee_users', users);
+                    
+                    if (!saved) {
+                        utils.showToast('Gagal menyimpan data. Coba lagi nanti.', 'error');
+                        utils.hideLoading();
+                        return;
+                    }
+                    
+                    // Auto login
+                    state.currentUser = {
+                        name,
+                        email,
+                        phone,
+                        address
+                    };
+                    
+                    utils.saveToLocalStorage('pscoffee_currentUser', state.currentUser);
+                    
+                    // Update navigation
+                    utils.updateNavigation(true);
+                    
+                    // Clear form
+                    elements.registerForm.reset();
+                    
+                    utils.showToast(`Pendaftaran berhasil, selamat datang ${name}!`);
+                    pageManager.showPage('menu');
+                    
+                    // Hide loading
+                    utils.hideLoading();
+                }, 1000);
+            },
+            
+            logout: () => {
+                state.currentUser = null;
+                localStorage.removeItem('pscoffee_currentUser');
+                utils.updateNavigation(false);
+                utils.showToast('Anda telah logout', 'success');
+                pageManager.showPage('login');
+                
+                // Clear cart on logout
+                cartManager.clearCart();
+            }
+        };
+
+        // TAMBAHAN: Fungsi untuk menggunakan alamat akun
+        const useAccountAddress = () => {
+            if (!state.currentUser) {
+                utils.showToast('Silakan login terlebih dahulu', 'warning');
+                return;
+            }
+            
+            const deliveryAddressInput = document.getElementById('deliveryAddress');
+            const deliveryPhoneInput = document.getElementById('deliveryPhone');
+            const deliveryCustomerNameInput = document.getElementById('deliveryCustomerName');
+            
+            if (deliveryCustomerNameInput && state.currentUser.name) {
+                deliveryCustomerNameInput.value = state.currentUser.name;
+            }
+            
+            if (deliveryAddressInput && state.currentUser.address) {
+                deliveryAddressInput.value = state.currentUser.address;
+            }
+            
+            if (deliveryPhoneInput && state.currentUser.phone) {
+                deliveryPhoneInput.value = state.currentUser.phone;
+            }
+            
+            utils.showToast('Alamat akun berhasil dimuat', 'success');
+        };
+
+        // Menu Management
+        const menuManager = {
+            init: () => {
+                // Setup event listeners for categories
+                elements.categoryItems.forEach(item => {
+                    item.addEventListener('click', () => {
+                        const category = item.getAttribute('data-category');
+                        menuManager.changeCategory(category);
+                    });
+                });
+            },
+            
+            loadMenu: () => {
+                const category = state.currentCategory;
+                const items = state.menu[category];
+                
+                if (!items) return;
+                
+                elements.menuGrid.innerHTML = '';
+                
+                items.forEach(item => {
+                    const menuItem = menuManager.createMenuItem(item);
+                    elements.menuGrid.appendChild(menuItem);
+                });
+            },
+            
+            createMenuItem: (item) => {
+                const imageUrl = imageUrls[item.image] || 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80';
+                
+                const div = document.createElement('div');
+                div.className = 'menu-card';
+                div.innerHTML = `
+                    <div class="menu-img">
+                        <img src="${imageUrl}" alt="${item.name}" loading="lazy">
+                    </div>
+                    <div class="menu-content">
+                        <h3 class="menu-title">${item.name}</h3>
+                        <p class="menu-description">${item.category === 'coffee' ? 'Kopi spesial dengan racikan terbaik' : item.category === 'non-coffee' ? 'Minuman non-kopi yang menyegarkan' : 'Camilan lezat untuk teman minum'} dari PS Coffee</p>
+                        <div class="menu-price">${utils.formatCurrency(item.price)}</div>
+                        <div class="menu-actions">
+                            <div class="quantity-control">
+                                <button class="quantity-btn decrease" data-id="${item.id}">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <span class="quantity-value" id="qty-${item.id}">1</span>
+                                <button class="quantity-btn increase" data-id="${item.id}">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <button class="btn btn-primary add-to-cart" data-id="${item.id}">
+                                <i class="fas fa-cart-plus"></i> Tambah
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                return div;
+            },
+            
+            changeCategory: (category) => {
+                // Update active category
+                elements.categoryItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('data-category') === category) {
+                        item.classList.add('active');
+                    }
+                });
+                
+                // Update state and load menu
+                state.currentCategory = category;
+                menuManager.loadMenu();
+            },
+            
+            addToCart: (itemId, quantity = 1) => {
+                // Check if user is logged in
+                if (!state.currentUser) {
+                    utils.showToast('Silakan login terlebih dahulu', 'warning');
+                    pageManager.navigateTo('login');
+                    return;
+                }
+                
+                // Find item in all categories
+                let item = null;
+                for (const category in state.menu) {
+                    item = state.menu[category].find(i => i.id === itemId);
+                    if (item) break;
+                }
+                
+                if (!item) return;
+                
+                // Check if item already in cart
+                const existingItemIndex = state.cart.findIndex(cartItem => cartItem.id === itemId);
+                
+                if (existingItemIndex > -1) {
+                    // Update quantity
+                    state.cart[existingItemIndex].quantity += quantity;
+                } else {
+                    // Add new item
+                    state.cart.push({
+                        ...item,
+                        quantity
+                    });
+                }
+                
+                // Save cart to localStorage
+                utils.saveToLocalStorage('pscoffee_cart', state.cart);
+                
+                // Update cart count
+                cartManager.updateCartCount();
+                
+                // Show success message
+                utils.showToast(`${item.name} ditambahkan ke keranjang`);
+            }
+        };
+
+        // Cart Management
+        const cartManager = {
+            init: () => {
+                // Load cart from localStorage
+                const savedCart = utils.loadFromLocalStorage('pscoffee_cart');
+                if (savedCart) {
+                    state.cart = savedCart;
+                }
+                
+                // Update cart count
+                cartManager.updateCartCount();
+            },
+            
+            loadCart: () => {
+                if (!state.cart || state.cart.length === 0) {
+                    elements.cartItems.innerHTML = `
+                        <div class="empty-cart" style="text-align: center; padding: 40px;">
+                            <i class="fas fa-shopping-cart" style="font-size: 4rem; color: var(--light-gray); margin-bottom: 20px;"></i>
+                            <h3>Keranjang kosong</h3>
+                            <p>Tambahkan beberapa item dari menu</p>
+                        </div>
+                    `;
+                    cartManager.updateSummary();
+                    return;
+                }
+                
+                elements.cartItems.innerHTML = '';
+                
+                state.cart.forEach((item, index) => {
+                    const cartItem = cartManager.createCartItem(item, index);
+                    elements.cartItems.appendChild(cartItem);
+                });
+                
+                cartManager.updateSummary();
+            },
+            
+            createCartItem: (item, index) => {
+                const subtotal = item.price * item.quantity;
+                const imageUrl = imageUrls[item.image] || 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80';
+                
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <div class="cart-item-img">
+                        <img src="${imageUrl}" alt="${item.name}">
+                    </div>
+                    <div class="cart-item-info">
+                        <h4 class="cart-item-title">${item.name}</h4>
+                        <p class="cart-item-price">${utils.formatCurrency(item.price)}</p>
+                        <p class="cart-item-subtotal">Subtotal: ${utils.formatCurrency(subtotal)}</p>
+                    </div>
+                    <div class="cart-item-actions">
+                        <div class="quantity-control">
+                            <button class="quantity-btn decrease" data-index="${index}">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span class="quantity-value">${item.quantity}</span>
+                            <button class="quantity-btn increase" data-index="${index}">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <button class="remove-item" data-index="${index}" title="Hapus item">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                return div;
+            },
+            
+            updateCartCount: () => {
+                const totalItems = state.cart.reduce((total, item) => total + item.quantity, 0);
+                elements.cartCount.textContent = totalItems;
+            },
+            
+            updateSummary: () => {
+                const totalItems = state.cart.reduce((total, item) => total + item.quantity, 0);
+                const totalPrice = state.cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+                
+                elements.totalItems.textContent = totalItems;
+                elements.totalPrice.textContent = utils.formatCurrency(totalPrice);
+                elements.totalPayment.textContent = utils.formatCurrency(totalPrice);
+                
+                // Enable/disable checkout button
+                elements.checkoutBtn.disabled = totalItems === 0;
+            },
+            
+            updateQuantity: (index, change) => {
+                if (index < 0 || index >= state.cart.length) return;
+                
+                const newQuantity = state.cart[index].quantity + change;
+                
+                if (newQuantity < 1) {
+                    // Remove item if quantity becomes 0
+                    cartManager.removeItem(index);
+                    return;
+                }
+                
+                state.cart[index].quantity = newQuantity;
+                
+                // Save cart
+                utils.saveToLocalStorage('pscoffee_cart', state.cart);
+                
+                // Update UI
+                cartManager.loadCart();
+                cartManager.updateCartCount();
+            },
+            
+            removeItem: (index) => {
+                if (index < 0 || index >= state.cart.length) return;
+                
+                const itemName = state.cart[index].name;
+                state.cart.splice(index, 1);
+                
+                // Save cart
+                utils.saveToLocalStorage('pscoffee_cart', state.cart);
+                
+                // Update UI
+                cartManager.loadCart();
+                cartManager.updateCartCount();
+                
+                // Show message
+                utils.showToast(`${itemName} dihapus dari keranjang`);
+            },
+            
+            clearCart: () => {
+                state.cart = [];
+                utils.saveToLocalStorage('pscoffee_cart', state.cart);
+                cartManager.updateCartCount();
+            },
+            
+            getTotalPrice: () => {
+                return state.cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            }
+        };
+
+        // Payment Management
+        const paymentManager = {
+            init: () => {
+                // Setup event listeners for payment method selection
+                const paymentRadios = document.querySelectorAll('input[name="paymentMethod"]');
+                paymentRadios.forEach(radio => {
+                    radio.addEventListener('change', paymentManager.handlePaymentChange);
+                });
+            },
+            
+            handlePaymentChange: (e) => {
+                const method = e.target.value;
+                state.currentPayment.method = method;
+                state.currentPayment.fee = utils.getPaymentFee(method);
+                paymentManager.updatePaymentSummary();
+                
+                // Clear error
+                utils.hideError('paymentMethodError');
+            },
+            
+            updatePaymentSummary: () => {
+                const totalPrice = cartManager.getTotalPrice();
+                const fee = state.currentPayment.fee || 0;
+                const total = totalPrice + fee;
+                
+                elements.paymentTotalPrice.textContent = utils.formatCurrency(totalPrice);
+                elements.paymentFee.textContent = utils.formatCurrency(fee);
+                elements.paymentTotal.textContent = utils.formatCurrency(total);
+            },
+            
+            validatePayment: () => {
+                if (!state.currentPayment.method) {
+                    utils.showError('paymentMethodError', 'Pilih metode pembayaran');
+                    return false;
+                }
+                return true;
+            },
+            
+            processPayment: () => {
+                if (!paymentManager.validatePayment()) {
+                    utils.showToast('Pilih metode pembayaran terlebih dahulu', 'warning');
+                    return false;
+                }
+                
+                // Save payment method to state
+                state.currentPayment.fee = utils.getPaymentFee(state.currentPayment.method);
+                return true;
+            }
+        };
+
+        // Checkout Management
+        const checkoutManager = {
+            init: () => {
+                // Setup event listeners for order type changes
+                const orderTypeRadios = document.querySelectorAll('input[name="orderType"]');
+                orderTypeRadios.forEach(radio => {
+                    radio.addEventListener('change', checkoutManager.handleOrderTypeChange);
+                });
+                
+                // Setup temperature selection
+                const tempRadios = document.querySelectorAll('input[name="temperature"]');
+                tempRadios.forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        utils.hideError('temperatureError');
+                    });
+                });
+            },
+            
+            handleOrderTypeChange: (e) => {
+                const orderType = e.target.value;
+                
+                // Hide all input sections
+                elements.dineInInputs.style.display = 'none';
+                elements.takeAwayInputs.style.display = 'none';
+                elements.deliveryInputs.style.display = 'none';
+                
+                // Show relevant input section
+                if (orderType === 'dine-in') {
+                    elements.dineInInputs.style.display = 'block';
+                } else if (orderType === 'take-away') {
+                    elements.takeAwayInputs.style.display = 'block';
+                } else if (orderType === 'delivery') {
+                    elements.deliveryInputs.style.display = 'block';
+
+                    setTimeout(() => {
+                if (state.currentUser && state.currentUser.address) {
+                    const deliveryAddressInput = document.getElementById('deliveryAddress');
+                    const deliveryPhoneInput = document.getElementById('deliveryPhone');
+                    const deliveryCustomerNameInput = document.getElementById('deliveryCustomerName');
+                    
+                    if (deliveryCustomerNameInput && !deliveryCustomerNameInput.value) {
+                        deliveryCustomerNameInput.value = state.currentUser.name || '';
+                    }
+                    
+                    if (deliveryAddressInput && !deliveryAddressInput.value) {
+                        deliveryAddressInput.value = state.currentUser.address || '';
+                    }
+                    
+                    if (deliveryPhoneInput && !deliveryPhoneInput.value) {
+                        deliveryPhoneInput.value = state.currentUser.phone || '';
+                                }
+                            }
+                        }, 100);
+                }
+                
+                // Clear errors
+                utils.hideError('orderTypeError');
+            },
+            
+            validateCheckout: () => {
+                // Reset errors
+                utils.hideError('temperatureError');
+                utils.hideError('orderTypeError');
+                utils.hideError('tableNumberError');
+                utils.hideError('customerNameError');
+                utils.hideError('deliveryAddressError');
+                utils.hideError('deliveryPhoneError');
+                
+                let isValid = true;
+                
+                // Check if cart has items
+                if (state.cart.length === 0) {
+                    utils.showToast('Keranjang kosong, tambahkan item terlebih dahulu', 'warning');
+                    pageManager.navigateTo('menu');
+                    return false;
+                }
+                
+                // Check temperature selection (only if cart has drinks)
+                const hasDrinks = state.cart.some(item => item.category === 'coffee' || item.category === 'non-coffee');
+                const temperatureSelected = document.querySelector('input[name="temperature"]:checked');
+                
+                if (hasDrinks && !temperatureSelected) {
+                    utils.showError('temperatureError', 'Pilih suhu untuk minuman');
+                    isValid = false;
+                }
+                
+                // Check order type selection
+                const orderTypeSelected = document.querySelector('input[name="orderType"]:checked');
+                if (!orderTypeSelected) {
+                    utils.showError('orderTypeError', 'Pilih tipe pesanan');
+                    isValid = false;
+                } else {
+                    const orderType = orderTypeSelected.value;
+                    
+                    // Validate based on order type
+                    if (orderType === 'dine-in') {
+                        const tableNumber = document.getElementById('tableNumber').value.trim();
+                        if (!tableNumber || tableNumber < 1 || tableNumber > 50) {
+                            utils.showError('tableNumberError', 'Masukkan nomor meja yang valid (1-50)');
+                            isValid = false;
+                        }
+                    } else if (orderType === 'take-away') {
+                        const customerName = document.getElementById('customerName').value.trim();
+                        if (!customerName || customerName.length < 3) {
+                            utils.showError('customerNameError', 'Masukkan nama pemesan (minimal 3 karakter)');
+                            isValid = false;
+                        }
+                    } else if (orderType === 'delivery') {
+                        // TAMBAHAN: Validasi untuk delivery
+                        const deliveryCustomerName = document.getElementById('deliveryCustomerName').value.trim();
+                        const deliveryAddress = document.getElementById('deliveryAddress').value.trim();
+                        const deliveryPhone = document.getElementById('deliveryPhone').value.trim();
+                        
+                        if (!deliveryCustomerName || deliveryCustomerName.length < 3) {
+                            utils.showError('deliveryCustomerNameError', 'Masukkan nama pemesan (minimal 3 karakter)');
+                            isValid = false;
+                        }
+                        
+                        if (!deliveryAddress || deliveryAddress.length < 10) {
+                            utils.showError('deliveryAddressError', 'Masukkan alamat lengkap (minimal 10 karakter)');
+                            isValid = false;
+                        }
+                        
+                        if (!deliveryPhone) {
+                            utils.showError('deliveryPhoneError', 'Nomor telepon harus diisi');
+                            isValid = false;
+                        } else if (!utils.validatePhone(deliveryPhone)) {
+                            utils.showError('deliveryPhoneError', 'Masukkan nomor telepon yang valid (10-13 digit)');
+                            isValid = false;
+                        }
+                    }
+                }
+                
+                return isValid;
+            },
+            
+            processCheckout: () => {
+                if (!checkoutManager.validateCheckout()) {
+                    utils.showToast('Harap lengkapi semua informasi dengan benar', 'error');
+                    return;
+                }
+                
+                // Show loading
+                utils.showLoading();
+                
+                // Simulate processing
+                setTimeout(() => {
+                    // Get checkout data
+                    const temperature = document.querySelector('input[name="temperature"]:checked')?.value || null;
+                    const orderType = document.querySelector('input[name="orderType"]:checked').value;
+                    
+                    // Save checkout data to state
+                    state.checkoutData.orderType = orderType;
+                    
+                    if (orderType === 'dine-in') {
+                        const tableNumber = document.getElementById('tableNumber').value.trim();
+                        state.checkoutData.tableNumber = tableNumber;
+                    } else if (orderType === 'take-away') {
+                        const customerName = document.getElementById('customerName').value.trim();
+                        state.checkoutData.customerName = customerName;
+                    } else if (orderType === 'delivery') {
+                        // TAMBAHAN: Simpan data delivery
+                        const deliveryCustomerName = document.getElementById('deliveryCustomerName').value.trim();
+                        const deliveryAddress = document.getElementById('deliveryAddress').value.trim();
+                        const deliveryPhone = document.getElementById('deliveryPhone').value.trim();
+                        
+                        state.checkoutData.deliveryCustomerName = deliveryCustomerName;
+                        state.checkoutData.deliveryAddress = deliveryAddress;
+                        state.checkoutData.deliveryPhone = deliveryPhone;
+                    }
+                    
+                    // Generate receipt
+                    receiptManager.generateReceipt(orderType, temperature);
+                    
+                    // Clear cart after successful checkout
+                    cartManager.clearCart();
+                    
+                    // Clear forms
+                    elements.checkoutForm.reset();
+                    elements.dineInInputs.style.display = 'none';
+                    elements.takeAwayInputs.style.display = 'none';
+                    elements.deliveryInputs.style.display = 'none';
+                    
+                    // Reset payment
+                    state.currentPayment.method = null;
+                    state.currentPayment.fee = 0;
+                    
+                    // Navigate to receipt page
+                    pageManager.navigateTo('receipt');
+                    
+                    // Hide loading
+                    utils.hideLoading();
+                    
+                    utils.showToast('Pesanan berhasil dibuat!', 'success');
+                }, 1500);
+            }
+        };
+
+        // Receipt Management
+        const receiptManager = {
+            generateReceipt: (orderType, temperature) => {
+                // Generate order number
+                const orderNumber = utils.generateOrderNumber();
+                
+                // Update receipt header
+                elements.receiptOrderNumber.textContent = orderNumber;
+                elements.receiptOrderType.textContent = orderType.toUpperCase().replace('-', ' ');
+                elements.receiptPaymentMethod.textContent = utils.getPaymentMethodName(state.currentPayment.method);
+                
+                // Hide all info sections first
+                elements.deliveryInfoSection.style.display = 'none';
+                elements.dineInInfoSection.style.display = 'none';
+                elements.takeAwayInfoSection.style.display = 'none';
+                
+                // Show appropriate info section based on order type
+                if (orderType === 'delivery') {
+                    elements.deliveryInfoSection.style.display = 'block';
+                     const deliveryCustomerNameValue = document.getElementById('deliveryCustomerNameValue');
+                    if (deliveryCustomerNameValue) {
+                        deliveryCustomerNameValue.textContent = state.checkoutData.deliveryCustomerName || '-';
+                    }
+                    if (elements.deliveryAddressValue) {
+                        elements.deliveryAddressValue.textContent = state.checkoutData.deliveryAddress || '-';
+                    }
+                    if (elements.deliveryPhoneValue) {
+                        elements.deliveryPhoneValue.textContent = state.checkoutData.deliveryPhone || '-';
+                    }
+
+                } else if (orderType === 'dine-in') {
+                    elements.dineInInfoSection.style.display = 'block';
+                    elements.tableNumberValue.textContent = state.checkoutData.tableNumber;
+                } else if (orderType === 'take-away') {
+                    elements.takeAwayInfoSection.style.display = 'block';
+                    elements.customerNameValue.textContent = state.checkoutData.customerName;
+                }
+                
+                // Update receipt items
+                elements.receiptItems.innerHTML = '';
+                
+                let totalItems = 0;
+                let totalPrice = 0;
+                
+                state.cart.forEach(item => {
+                    totalItems += item.quantity;
+                    const subtotal = item.price * item.quantity;
+                    totalPrice += subtotal;
+                    
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'receipt-item';
+                    
+                    // Add temperature info for drinks
+                    let itemInfo = item.name;
+                    if ((item.category === 'coffee' || item.category === 'non-coffee') && temperature) {
+                        itemInfo += ` | ${temperature.toUpperCase()}`;
+                    }
+                    
+                    itemDiv.innerHTML = `
+                        <span>${itemInfo}</span>
+                        <span>${item.quantity} x ${utils.formatCurrency(item.price)} | ${utils.formatCurrency(subtotal)}</span>
+                    `;
+                    
+                    elements.receiptItems.appendChild(itemDiv);
+                });
+                
+                // Update totals
+                elements.receiptTotalItems.textContent = `${totalItems} Item`;
+                elements.receiptFee.textContent = utils.formatCurrency(state.currentPayment.fee);
+                elements.receiptTotalPrice.textContent = utils.formatCurrency(totalPrice + state.currentPayment.fee);
+            }
+        };
+
+        // Profile Management
+        const profileManager = {
+            loadProfile: () => {
+                if (!state.currentUser) return;
+                
+                elements.profileName.textContent = state.currentUser.name;
+                elements.profileEmail.textContent = state.currentUser.email;
+                elements.profilePhone.textContent = state.currentUser.phone;
+                
+                const addressElement = document.getElementById('profileAddress');
+                
+                if (addressElement) {
+                    addressElement.textContent = state.currentUser.address || '-';
+                    }
+                // Set edit form values
+                elements.editName.value = state.currentUser.name;
+                elements.editPhone.value = state.currentUser.phone;
+
+                const editAddressInput = document.getElementById('editAddress');
+                if (editAddressInput) {
+                    editAddressInput.value = state.currentUser.address || '';
+                }
+            },
+            
+                updateProfile: (name, phone, address) => {
+                    if (!state.currentUser) return false;
+                    
+                    // Validate
+                    if (!name || name.length < 3) {
+                        utils.showError('editNameError', 'Nama minimal 3 karakter');
+                        return false;
+                    }
+                    
+                    if (!phone || !utils.validatePhone(phone)) {
+                        utils.showError('editPhoneError', 'Nomor telepon harus 10-13 digit angka');
+                        return false;
+                    }
+                    
+                    // TAMBAHAN: Validasi alamat jika diisi
+                    if (address && address.trim() !== '' && !utils.validateAddress(address)) {
+                        utils.showError('editAddressError', 'Alamat minimal 10 karakter');
+                        return false;
+                    }
+                    
+                    // Update current user
+                    state.currentUser.name = name;
+                    state.currentUser.phone = phone;
+                    if (address && address.trim() !== '') {
+                        state.currentUser.address = address; // Update alamat jika diisi
+                    }
+                    
+                    // Update localStorage
+                    utils.saveToLocalStorage('pscoffee_currentUser', state.currentUser);
+                    
+                    // Update users list
+                    const users = utils.loadFromLocalStorage('pscoffee_users') || [];
+                    const userIndex = users.findIndex(u => u.email === state.currentUser.email);
+                    
+                    if (userIndex > -1) {
+                        users[userIndex].name = name;
+                        users[userIndex].phone = phone;
+                        if (address && address.trim() !== '') {
+                            users[userIndex].address = address; // Update alamat di database
+                        }
+                        utils.saveToLocalStorage('pscoffee_users', users);
+                    }
+                    
+                    // Update UI
+                    profileManager.loadProfile();
+                    
+                    // Hide edit form
+                    const editProfileForm = document.getElementById('editProfileForm');
+                    if (editProfileForm) {
+                        editProfileForm.style.display = 'none';
+                    }
+                    
+                    // Show success message
+                    utils.showToast('Profil berhasil diperbarui');
+                    
+                    return true;
+                },
+        };
+
+        // Event Listeners Setup
+        const setupEventListeners = () => {
+            // Navigation links
+            elements.navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.getAttribute('data-page');
+                    pageManager.navigateTo(pageId);
+                });
+
+            });
+
+
+        setTimeout(() => {
+            const authLinks = document.querySelectorAll('.auth-footer a[data-page]');
+                authLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.getAttribute('data-page');
+                    pageManager.navigateTo(pageId);
+                });
+            });
+        }, 100);
+ 
+            
+            // Mobile menu toggle
+            if (elements.menuToggle) {
+                elements.menuToggle.addEventListener('click', () => {
+                    elements.navLinksContainer.classList.toggle('active');
+                });
+            }
+            
+            // Menu interactions (delegation)
+            document.addEventListener('click', (e) => {
+                // Add to cart button
+                if (e.target.closest('.add-to-cart')) {
+                    const button = e.target.closest('.add-to-cart');
+                    const itemId = parseInt(button.getAttribute('data-id'));
+                    const quantityEl = document.getElementById(`qty-${itemId}`);
+                    const quantity = parseInt(quantityEl.textContent);
+                    
+                    menuManager.addToCart(itemId, quantity);
+                }
+                
+                // Quantity buttons in menu
+                if (e.target.closest('.quantity-btn')) {
+                    const button = e.target.closest('.quantity-btn');
+                    if (button.closest('.menu-card')) {
+                        const itemId = parseInt(button.getAttribute('data-id'));
+                        const quantityEl = document.getElementById(`qty-${itemId}`);
+                        let quantity = parseInt(quantityEl.textContent);
+                        
+                        if (button.classList.contains('increase')) {
+                            quantity++;
+                        } else if (button.classList.contains('decrease') && quantity > 1) {
+                            quantity--;
+                        }
+                        
+                        quantityEl.textContent = quantity;
+                    }
+                }
+                
+                // Quantity buttons in cart
+                if (e.target.closest('.cart-item .quantity-btn')) {
+                    const button = e.target.closest('.quantity-btn');
+                    const index = parseInt(button.getAttribute('data-index'));
+                    
+                    if (button.classList.contains('increase')) {
+                        cartManager.updateQuantity(index, 1);
+                    } else if (button.classList.contains('decrease')) {
+                        cartManager.updateQuantity(index, -1);
+                    }
+                }
+                
+                // Remove item from cart
+                if (e.target.closest('.remove-item')) {
+                    const button = e.target.closest('.remove-item');
+                    const index = parseInt(button.getAttribute('data-index'));
+                    cartManager.removeItem(index);
+                }
+            });
+            
+            // Cart page buttons
+            if (elements.checkoutBtn) {
+                elements.checkoutBtn.addEventListener('click', () => {
+                    if (state.cart.length === 0) {
+                        utils.showToast('Keranjang kosong, tambahkan item terlebih dahulu', 'warning');
+                        return;
+                    }
+                    pageManager.navigateTo('payment');
+                });
+            }
+            
+            if (elements.continueShopping) {
+                elements.continueShopping.addEventListener('click', () => {
+                    pageManager.navigateTo('menu');
+                });
+            }
+            
+            // Payment page
+            if (elements.paymentForm) {
+                elements.paymentForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    if (paymentManager.processPayment()) {
+                        pageManager.navigateTo('checkout');
+                    }
+                });
+            }
+            
+            if (elements.backToCartFromPayment) {
+                elements.backToCartFromPayment.addEventListener('click', () => {
+                    pageManager.navigateTo('cart');
+                });
+            }
+            
+            // Checkout page
+            if (elements.checkoutForm) {
+                elements.checkoutForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    checkoutManager.processCheckout();
+                });
+            }
+            
+            if (elements.backToPayment) {
+                elements.backToPayment.addEventListener('click', () => {
+                    pageManager.navigateTo('payment');
+                });
+            }
+            
+            // Receipt page buttons
+            if (elements.newOrderBtn) {
+                elements.newOrderBtn.addEventListener('click', () => {
+                    pageManager.navigateTo('menu');
+                });
+            }
+            
+            if (elements.viewMenuBtn) {
+                elements.viewMenuBtn.addEventListener('click', () => {
+                    pageManager.navigateTo('menu');
+                });
+            }
+            
+            // Profile page buttons
+            if (elements.editProfileBtn) {
+                elements.editProfileBtn.addEventListener('click', () => {
+                    elements.editProfileForm.style.display = 'block';
+                });
+            }
+            
+            if (elements.logoutBtn) {
+                elements.logoutBtn.addEventListener('click', authManager.logout);
+            }
+            
+            if (elements.profileEditForm) {
+                elements.profileEditForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = elements.editName.value.trim();
+                    const phone = elements.editPhone.value.trim();
+                    const address = document.getElementById('editAddress').value.trim();
+                    
+                    profileManager.updateProfile(name, phone, address);
+                });
+            }
+            
+            if (elements.cancelEditBtn) {
+                elements.cancelEditBtn.addEventListener('click', () => {
+                    elements.editProfileForm.style.display = 'none';
+                    // Reset form to current values
+                    profileManager.loadProfile();
+                });
+            }
+            
+            // Click outside mobile menu to close it
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.nav-container') && elements.navLinksContainer.classList.contains('active')) {
+                    elements.navLinksContainer.classList.remove('active');
+                }
+            });
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('#useAccountAddress')) {
+                    useAccountAddress();
+                }
+            });
+        };
+
+        // Initialize Application
+// Initialize Application
+        const initApp = () => {
+            // STEP 1: Cek apakah user sudah login sebelumnya
+            const savedUser = utils.loadFromLocalStorage('pscoffee_currentUser');
+            
+            if (savedUser) {
+                // User sudah login sebelumnya
+                state.currentUser = savedUser;
+                utils.updateNavigation(true);  // Tampilkan menu, cart, profile
+                console.log('✅ [DEBUG] User ditemukan di localStorage:', savedUser.name);
+            } else {
+                console.log('🔍 [DEBUG] Tidak ada user di localStorage, akan tampilkan login');
+            }
+            
+            // STEP 2: Initialize modules
+            authManager.init();
+            menuManager.init();
+            cartManager.init();
+            paymentManager.init();
+            checkoutManager.init();
+            
+            // STEP 3: Setup event listeners
+            setupEventListeners();
+            
+            // STEP 4: Tentukan halaman awal berdasarkan login status
+            if (state.currentUser) {
+                // Jika user sudah login, tampilkan MENU
+                console.log('➡️ [DEBUG] Redirect ke menu (user sudah login)');
+                pageManager.showPage('menu');
+            } else {
+                // Jika user belum login, tampilkan LOGIN
+                console.log('➡️ [DEBUG] Redirect ke login (user belum login)');
+                pageManager.showPage('login');
+            }
+        };
+
+        // Start the application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
